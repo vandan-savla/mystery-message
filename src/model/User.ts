@@ -10,7 +10,7 @@ const MessageSchema: Schema<Message> = new Schema({
     createdAt: { type: Date, default: Date.now }
 });
 
-export const MessageModel = mongoose.model<Message>('Message', MessageSchema);
+export const MessageModel = (mongoose.models.Message as mongoose.Model<Message>) || mongoose.model<Message>('Message', MessageSchema);
 
 export interface User extends Document {
     username: string;

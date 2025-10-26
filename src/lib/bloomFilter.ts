@@ -9,7 +9,7 @@ export function initializeBloomFilter(existingUsernames: string[]) {
         bloom = BloomFilter.create(existingUsernames.length * 2, 0.01);
 
         existingUsernames.forEach((username) => bloom!.add(username));
-        console.log("Bloom filter initialized with usernames");
+        console.log("Bloom filter initialized with usernames", bloom);
     } catch (error) {
         console.error("Error initializing bloom filter:", error);
     }

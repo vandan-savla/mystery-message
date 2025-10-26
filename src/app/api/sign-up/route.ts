@@ -17,12 +17,12 @@ export async function POST(request: Request) {
         const existingUser = await UserModel.findOne({ email });
         // Bloom filter to filter out usernames
 
-        if (mightExist(username)) {
-            return Response.json(
-                { success: false, message: 'Username likely already taken' },
-                { status: 400 }
-            );
-        }
+        // if (mightExist(username)) {
+        //     return Response.json(
+        //         { success: false, message: 'Username likely already taken' },
+        //         { status: 400 }
+        //     );
+        // }
         const usernameExists = await UserModel.findOne({ username, isVerified: true });
         if (usernameExists) {
             return Response.json(
