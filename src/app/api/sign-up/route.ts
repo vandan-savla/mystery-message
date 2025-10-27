@@ -49,7 +49,7 @@ export async function POST(request: Request) {
                 existingUser.verifyCode = verificationCode;
                 const verificationCodeExpiry = new Date();
                 verificationCodeExpiry.setHours(verificationCodeExpiry.getHours() + 1);
-                existingUser.verifiedCodeExpiry = verificationCodeExpiry;
+                existingUser.verifyCodeExpiry = verificationCodeExpiry;
                 await existingUser.save();
             }
 
@@ -62,7 +62,7 @@ export async function POST(request: Request) {
                 email,
                 password: hashedPassword,
                 verifyCode: verificationCode,
-                verifiedCodeExpiry: verificationCodeExpiry,
+                verifyCodeExpiry: verificationCodeExpiry,
                 isVerified: false,
                 isAcceptingMessages: true,
                 messages: []

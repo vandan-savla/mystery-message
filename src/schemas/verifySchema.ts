@@ -1,5 +1,5 @@
 import { z } from 'zod';
 
-export const verifyScehma = z.object({
+export const verifySchema = z.object({
     code: z.string().length(6, "Verification Code must be 6 digits")
 })
