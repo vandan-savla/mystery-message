@@ -22,6 +22,7 @@ export const authOptions: NextAuthOptions = {
                             { username: credentials.identifier }
                         ]
                     })
+                    console.log(credentials)
                     if (!user) {
                         throw new Error("User Not found!")
                     }
