@@ -48,7 +48,7 @@ export async function POST(request: Request) {
                 existingUser.password = hashedPassword;
                 existingUser.verifyCode = verificationCode;
                 const verificationCodeExpiry = new Date();
-                verificationCodeExpiry.setHours(verificationCodeExpiry.getHours() + 1);
+                verificationCodeExpiry.setMinutes(verificationCodeExpiry.getMinutes() + 10);
                 existingUser.verifyCodeExpiry = verificationCodeExpiry;
                 await existingUser.save();
             }
@@ -56,7 +56,7 @@ export async function POST(request: Request) {
         } else {
             const hashedPassword = await bcrypt.hash(password, 10);
             const verificationCodeExpiry = new Date();
-            verificationCodeExpiry.setHours(verificationCodeExpiry.getHours() + 1);
+            verificationCodeExpiry.setMinutes(verificationCodeExpiry.getMinutes() + 10);
             const newUser = new UserModel({
                 username,
                 email,

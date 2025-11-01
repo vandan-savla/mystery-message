@@ -29,7 +29,7 @@ export async function POST(request: Request) {
             return Response.json(
                 {
                     success: false,
-                    message: "Verification code is invalid or has expired.",
+                    message: "User Not found",
                 },
                 { status: 400 }
             );
