@@ -21,9 +21,6 @@ export async function POST(request: Request) {
                 { status: 500 }
             )
         }
-
-        const verifyCode = result.data.code
-
         // Validating the verification code - otp
         const user = await UserModel.findOne({
             username

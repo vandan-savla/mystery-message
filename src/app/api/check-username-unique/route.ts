@@ -2,7 +2,6 @@ import { z } from 'zod';
 import dbConnect from '@/lib/dbConnect'
 import { UserModel } from '@/model/User';
 import { usernameValidaton } from '@/schemas/signUpSchema';
-import { messageSchema } from '@/schemas/messageSchema';
 
 const UsernameQuerySchema = z.object({
     username: usernameValidaton
@@ -22,14 +21,14 @@ export async function GET(request: Request) {
             return Response.json(
                 {
                     success: false,
-                    message: usernameErrors?.length > 0 ? usernameErrors : "Invalide Query parameters"
+                    message: usernameErrors?.length > 0 ? usernameErrors : "Invalid Query parameters"
                 },
                 { status: 400 })
         }
 
         const { username } = result.data
         const usernameExists = await UserModel.findOne({
-            username, isVerified: "true"
+            username, isVerified: true
         })
 
         if (usernameExists) {

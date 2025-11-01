@@ -1,71 +1,170 @@
 'use client'
+import * as React from "react"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useForm } from "react-hook-form"
+import * as z from "zod"
 import { useState } from "react"
-import { signIn } from "next-auth/react"
+import { toast } from "sonner"
 import { useRouter } from "next/navigation"
+import axios, { AxiosError } from "axios"
+import Link from "next/link"
+import { Loader2, Pointer } from "lucide-react"
+import { signInSchema } from "@/schemas/signInSchema"
+import { ApiResponse } from "@/types/apiResponse"
+import {
+    Form,
+    FormControl,
+    FormDescription,
+    FormField,
+    FormItem,
+    FormLabel,
+    FormMessage
+} from "@/components/ui/form"
+import { Input } from "@/components/ui/input"
+import { Button } from "@/components/ui/button"
+
+import { DynaPuff } from "next/font/google"
+import { signIn } from "next-auth/react"
+import { set } from "mongoose"
+const dynapuff = DynaPuff({
+    subsets: ["latin"],
+    weight: ["400", "500", "600", "700"],
+})
 
 export default function SignInPage() {
+    const [username, setUsername] = useState("")
+    const [isSubmitting, setIsSubmitting] = useState(false)
+
     const router = useRouter()
-    const [identifier, setIdentifier] = useState("")
-    const [password, setPassword] = useState("")
-    const [error, setError] = useState<string | null>(null)
-    const [loading, setLoading] = useState(false)
 
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault()
-        setError(null)
-        setLoading(true)
+    const form = useForm<z.infer<typeof signInSchema>>({
+        resolver: zodResolver(signInSchema),
+        defaultValues: {
+            identifier: "",
+            password: "",
+        },
+    })
 
-        const res = await signIn("credentials", {
-            redirect: false,
-            identifier,
-            password,
-        })
-
-        setLoading(false)
-
-        if (res?.error) {
-            setError(res.error)
-        } else {
-            router.push("/") // redirect to homepage or dashboard
+    const onSubmit = async (data: z.infer<typeof signInSchema>) => {
+        setIsSubmitting(true)
+        try {
+            const response = await signIn("credentials", {
+                identifier: data.identifier,
+                password: data.password,
+                redirect: false,
+            })
+            if (response?.error) {
+                toast.error(response.error)
+            } else {
+                router.push("/dashboard")
+            }
+        } catch (error) {
+            const axiosError = error as AxiosError<ApiResponse>
+            toast.error(axiosError.response?.data.message ?? "Error signing in")
+        } finally {
+            setIsSubmitting(false)
         }
     }
 
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100 text-black">
-            <div className="bg-white shadow-md rounded-2xl p-8 w-full max-w-sm">
-                <h1 className="text-2xl font-semibold mb-6 text-center text-gray-800">
-                    Sign In
+        <div
+            className={`flex min-h-screen flex-col items-center justify-center bg-linear-to-br from-(--color-green) via-(--color-yellow) to-(--color-pink) p-6 ${dynapuff.className}`}
+        >
+            {/* Header */}
+            <div className="text-center mb-8">
+                <h1 className="text-5xl font-extrabold text-(--color-teal)drop-shadow-md">
+                    Mystery Message
                 </h1>
+                <p className="text-(--color-red) text-lg mt-2 font-medium">
+                    Message anyone anonymously
+                </p>
+            </div>
 
-                <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-                    <input
-                        type="text"
-                        placeholder="Email or Username"
-                        value={identifier}
-                        onChange={(e) => setIdentifier(e.target.value)}
-                        required
-                        className="border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    />
-                    <input
-                        type="password"
-                        placeholder="Password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                        className="border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    />
+            {/* Card */}
+            <div className="w-full max-w-md bg-white/95 rounded-2xl shadow-xl p-8 border border-(--color-teal)/30 backdrop-blur-sm">
+                <h2 className="text-3xl font-semibold mb-6 text-center text-(--color-pink)">
+                    Welcome Back !
+                </h2>
 
-                    <button
-                        type="submit"
-                        disabled={loading}
-                        className="bg-blue-600 text-white rounded-lg py-2 hover:bg-blue-700 transition disabled:opacity-60"
+                <Form {...form}>
+                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                        {/* Identifier Field */}
+                        <FormField
+                            name="identifier"
+                            control={form.control}
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel className="text-(--color-teal)">
+                                        Username or Email
+                                    </FormLabel>
+                                    <FormControl>
+                                        <Input
+                                            placeholder="Enter your username or email"
+                                            {...field}
+                                            className="border-(--color-teal)/40 focus-visible:ring-(--color-teal)"
+                                            onChange={(e) => {
+                                                field.onChange(e)
+                                                setUsername(e.target.value)
+                                            }}
+                                        />
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+
+                        {/* Password Field */}
+                        <FormField
+                            name="password"
+                            control={form.control}
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel className="text-(--color-teal)">
+                                        Password
+                                    </FormLabel>
+                                    <FormControl>
+                                        <Input
+                                            type="password"
+                                            placeholder="Enter your password"
+                                            {...field}
+                                            className="border-(--color-teal)/40 focus-visible:ring-(--color-teal)"
+                                        />
+                                    </FormControl>
+
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+
+                        {/* Submit Button */}
+                        <Button
+                            type="submit"
+                            disabled={isSubmitting}
+                            className="w-full bg-(--color-teal) hover:bg-(--color-secondary) text-white font-semibold transition-all duration-300 rounded-xl py-2 cursor-pointer"
+                        >
+                            {isSubmitting ? (
+                                <>
+                                    <Loader2 className="mr-2 animate-spin" /> Please Wait...
+                                </>
+                            ) : (
+                                "Sign In"
+                            )}
+                        </Button>
+                    </form>
+                </Form>
+
+                {/* Footer */}
+                <div className="mt-6 text-center text-sm">
+                    <span className="text-gray-600">Don’t have an account? </span>
+                    <Link
+                        href="/sign-up"
+                        className="text-(--color-red) font-medium hover:underline"
                     >
-                        {loading ? "Signing in..." : "Sign In"}
-                    </button>
-
-                    {error && <p className="text-red-600 text-sm text-center">{error}</p>}
-                </form>
+                        Sign Up
+                    </Link>
+                </div>
             </div>
         </div>
     )
+
 }
