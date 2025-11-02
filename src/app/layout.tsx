@@ -3,6 +3,7 @@ import { DynaPuff, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Authprovider from "./context/AuthProvider";
 import { Toaster } from "@/components/ui/sonner"
+import Navbar from "@/components/Navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -38,6 +39,7 @@ export default function RootLayout({
           className={`${geistSans.variable} ${geistMono.variable} ${dynapuff.variable}antialiased`}
         >
           <Toaster closeButton={true} />
+          {/* <Navbar /> */}
           {children}
         </body>
       </Authprovider>
