@@ -24,7 +24,7 @@ import { Button } from "@/components/ui/button"
 
 import { DynaPuff } from "next/font/google"
 import { signIn } from "next-auth/react"
-import { set } from "mongoose"
+
 const dynapuff = DynaPuff({
     subsets: ["latin"],
     weight: ["400", "500", "600", "700"],

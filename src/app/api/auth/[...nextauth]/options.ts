@@ -37,6 +37,7 @@ export const authOptions: NextAuthOptions = {
 
 
                 } catch (error: any) {
+                    console.log("Error: ", error)
                     throw new Error(error)
                 }
             }

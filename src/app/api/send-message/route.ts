@@ -22,6 +22,12 @@ export async function POST(request: Request) {
                 { status: 404 }
             );
         }
+        if (!user.isVerified) {
+            return Response.json(
+                { success: false, message: `${user.username} is not verified. Can't send message to unverified users` },
+                { status: 403 }
+            );
+        }
         if (!user.isAcceptingMessages) {
             return Response.json(
                 { success: false, message: "User is not accepting messages" },
