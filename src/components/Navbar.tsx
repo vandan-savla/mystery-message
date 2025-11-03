@@ -45,7 +45,7 @@ export default function Navbar() {
 
     const handleLogout = async () => {
         await signOut({ redirect: false })
-        router.push("/sign-in")
+        router.push("/")
     }
 
     return (
@@ -53,7 +53,7 @@ export default function Navbar() {
             initial={{ y: -20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6, type: "spring" }}
-            className={`sticky top-0 z-50 w-full flex items-center justify-between px-4 py-3 
+            className={`fixed top-0 z-50 w-full flex items-center justify-between px-4 py-3 
                 bg-gradient-to-r from-[var(--color-teal)] via-[var(--color-yellow)] to-[var(--color-pink)]
                 shadow-lg rounded-b-2xl border-b-4 border-[var(--color-green)] backdrop-blur-lg ${dynapuff.className}`}
         >

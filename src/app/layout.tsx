@@ -39,11 +39,9 @@ export default function RootLayout({
           className={`${geistSans.variable} ${geistMono.variable} ${dynapuff.variable}antialiased`}
         >
           <Toaster closeButton={true} />
-          {/* <Navbar /> */}
           {children}
         </body>
       </Authprovider>
-
     </html>
   );
 }
