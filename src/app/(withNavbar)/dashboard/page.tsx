@@ -142,7 +142,7 @@ export default function DashboardPage() {
                                 animate={{ scale: 1, opacity: 1, y: 0 }}
                                 exit={{ scale: 0.9, opacity: 0 }}
                                 transition={{ duration: 0.3, type: "spring" }}
-                                className="fixed z-50 inset-0 flex items-center justify-center p-4"
+                                className="fixed z-45 inset-0 flex items-center justify-center p-4"
                             >
                                 <div className="relative bg-white rounded-3xl shadow-2xl border border-[var(--color-teal)]/30 max-w-lg w-full p-8 ">
                                     <button
@@ -169,10 +169,11 @@ export default function DashboardPage() {
                                             )}
                                         </div>
                                     </div>
-                                    <div className="button-danger flex items-center justify-center mt-6"
+                                    <div className="button-danger flex items-center justify-center mt-6 hover:scale-180 transition-all duration-200 onhover:color-red-700"
                                         onClick={() => handleDelete(selectedMessage._id)}
                                     >
-                                        <Trash2 className=" w-5 h-5 text-red-500" />
+                                        <Trash2 className="w-5 h-5 text-red-500"
+                                            style={{ "cursor": "pointer" }} />
                                     </div>
                                 </div>
 

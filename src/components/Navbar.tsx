@@ -88,7 +88,7 @@ export default function Navbar() {
                 whileHover={{ scale: 1.1, rotate: 3 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={handleLogout}
-                className="flex items-center gap-2 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-2xl font-bold shadow-md transition-all"
+                className="flex items-center gap-2 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-2xl font-bold shadow-md transition-all duration-75"
             >
                 <LogOut className="w-4 h-4" />
                 Logout

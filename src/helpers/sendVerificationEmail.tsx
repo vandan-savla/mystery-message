@@ -1,25 +1,23 @@
-import { resend } from '@/lib/resend';
+import { resend } from '@/lib/nodemailer';
 import VerificationEmail from '@/components/EmailTemplate';
 import { ApiResponse } from '@/types/apiResponse';
 import * as React from "react";
 import { render } from "@react-email/render";
+import { transporter } from '@/lib/nodemailer';
+
 
 
 export async function sendVerificationEmail(email: string, username: string, verification_code: string): Promise<ApiResponse> {
+    const jsx_to_html = render(<VerificationEmail username={username} verification_code={verification_code} />);
     try {
 
-        await resend.emails.send({
 
-            from: 'Mystery Message <onboarding@resend.dev>',
+        await transporter.sendMail({
+            from: 'Mystery Message <onboarding@mystery-message.com>',
             to: email,
             subject: 'Mystery Message | Verify Your Email Address',
-            react: VerificationEmail({ username, verification_code }),
-            // react: (
-            // <VerificationEmail username= { username } verification_code={ verification_code } /> ),
-            // text: `Hello ${username} your verification code is ${verification_code}.`,
-
+            html: `${(await jsx_to_html).toString()}`,
         });
-
         return {
             success: true,
             message: 'Verification Email sent successfully.'

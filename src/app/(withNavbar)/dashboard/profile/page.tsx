@@ -30,12 +30,15 @@ export default function ProfilePage() {
         const loadFromSession = async () => {
             try {
                 const { data: session } = await axios.get("/api/auth/session");
+                const isAcceptingResponse = await axios.get("/api/accept-messages");
+                console.log(isAcceptingResponse.data);
+                console.log(session.user.isAcceptingMessages, session.user.username)
                 if (session?.user) {
                     setUsername(session.user.username);
                     setEmail(session.user.email);
                     setNewEmail(session.user.email);
                     setIsVerified(session.user.emailVerified || false);
-                    setIsAccepting(session.user.isAcceptingMessages || false);
+                    setIsAccepting(isAcceptingResponse?.data?.isAcceptingMessages || false);
                 }
             } catch (err) {
                 console.error("Failed to load session:", err);
@@ -50,10 +53,14 @@ export default function ProfilePage() {
     const handleToggle = async () => {
         try {
             setIsAccepting(!isAccepting);
-            await axios.post("/api/accept-messages", { acceptMessages: !isAccepting });
-            toast.success(
-                `You are now ${!isAccepting ? "accepting" : "not accepting"} messages`
-            );
+            const response = await axios.post("/api/accept-messages", { acceptMessages: !isAccepting });
+
+            console.log(response.data);
+            if (response.status === 200) {
+                toast.success(
+                    `You are now ${!isAccepting ? "accepting" : "not accepting"} messages`
+                );
+            }
         } catch (error) {
             const axiosError = error as AxiosError<ApiResponse>;
             toast.error(
@@ -179,7 +186,7 @@ export default function ProfilePage() {
                         <p className="font-semibold text-gray-700 mb-2">
                             Your Sharable Link:
                         </p>
-                        <div className="flex items-center gap-2 bg-white px-3 py-2 rounded-lg border border-[var(--color-teal)]/30 w-full justify-between">
+                        <div className="flex  items-center gap-2 bg-white px-3 py-2 rounded-lg border border-[var(--color-teal)]/30 w-full justify-between">
                             <span className="truncate text-gray-600 text-sm">{profileLink}</span>
                             <div className="flex items-center gap-2">
                                 <Button size="icon" variant="ghost" onClick={handleCopy}>

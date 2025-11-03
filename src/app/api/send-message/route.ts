@@ -6,16 +6,21 @@ import { Message } from "@/model/User";
 
 export async function POST(request: Request) {
     await dbConnect();
-    const { content } = await request.json()
+    const { username, content } = await request.json()
     const session = await getServerSession(authOptions);
-    const currentUser = session?.user;
-    if (!currentUser || !session) {
+    // const currentUser = session?.user;
+    if (!session) {
         return Response.json(
             { success: false, message: "Not Authenticated" },
             { status: 401 });
     }
+    if (!username || !content) {
+        return Response.json(
+            { success: false, message: "Username and content are required" },
+            { status: 400 });
+    }
     try {
-        const user = await UserModel.findOne({ username: currentUser.username });
+        const user = await UserModel.findOne({ username });
         if (!user) {
             return Response.json(
                 { success: false, message: "User not found" },
