@@ -3,7 +3,7 @@
 import { useState, use, Usable } from "react";
 import { motion } from "framer-motion";
 import { DynaPuff } from "next/font/google";
-import { Lock, Send } from "lucide-react";
+import { Dice3, Lock, Send } from "lucide-react";
 import axios, { AxiosError } from "axios";
 import { toast } from "sonner";
 import { useParams } from "next/navigation";
@@ -64,6 +64,7 @@ export default function SendMessagePage() {
                     </div>
 
                     {/* Message input */}
+                    {/* Message input */}
                     <form onSubmit={handleSubmit} className="flex flex-col items-center px-6 py-8">
                         {submitted ? (
                             <motion.div
@@ -75,25 +76,45 @@ export default function SendMessagePage() {
                             </motion.div>
                         ) : (
                             <>
-                                <textarea
-                                    value={message}
-                                    onChange={(e) => setMessage(e.target.value)}
-                                    placeholder="Type your anonymous message..."
-                                    className="w-full min-h-[140px] rounded-2xl border border-gray-300 bg-white/90 p-4 text-gray-800 placeholder-gray-400 text-base focus:outline-none focus:ring-4 focus:ring-[var(--color-teal)]/30 resize-none shadow-sm transition-all"
-                                    minLength={5}
-                                    maxLength={100}
-                                    required
-                                />
-                                <div className="flex justify-between mt-2 text-sm">
-                                    <span
-                                        className={`${message.length >= 100 ? "text-red-500 font-medium" : "text-gray-500"
-                                            } transition-all`}
+                                {/* Wrap textarea + dice inside relative container */}
+                                <div className="relative w-full">
+                                    <textarea
+                                        value={message}
+                                        onChange={(e) => setMessage(e.target.value)}
+                                        placeholder="Type your anonymous message..."
+                                        className="w-full min-h-[140px] rounded-2xl border border-gray-300 bg-white/90 p-4 pr-12 text-gray-800 placeholder-gray-400 text-base focus:outline-none focus:ring-4 focus:ring-[var(--color-teal)]/30 resize-none shadow-sm transition-all"
+                                        minLength={5}
+                                        maxLength={100}
+                                        required
+                                    />
+
+                                    {/* Dice button INSIDE textarea bottom-right */}
+                                    <button
+                                        type="button"
+                                        onClick={async () => {
+                                            try {
+                                                const res = await axios.get("/api/random-message");
+                                                setMessage(res.data.message);
+                                            } catch {
+                                                toast.error("Failed to get random question");
+                                            }
+                                        }}
+                                        className="absolute bottom-3 right-3 w-8 h-8 flex items-center justify-center rounded-full border-1 hover:scale-110 transition-all"
                                     >
-                                        {message.length >= 100
-                                            ? "Character limit reached"
-                                            : `${message.length}/100`}
+                                        <span className="text-xl">🎲</span>
+                                    </button>
+                                </div>
+
+                                {/* Character counter */}
+                                <div className="flex justify-center mt-2 text-sm w-full">
+                                    <span
+                                        className={`${message.length >= 100 ? "text-red-500 font-medium" : "text-gray-500"} transition-all`}
+                                    >
+                                        {message.length >= 100 ? "Character limit reached" : `${message.length}/100`}
                                     </span>
                                 </div>
+
+                                {/* Submit button */}
                                 <button
                                     type="submit"
                                     className="mt-5 flex items-center justify-center gap-2 w-full bg-[var(--color-teal)] hover:bg-[var(--color-pink)] text-white font-bold py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 active:scale-95"
@@ -103,6 +124,7 @@ export default function SendMessagePage() {
                             </>
                         )}
                     </form>
+
                 </motion.div>
 
                 {/* Footer note */}
@@ -123,7 +145,7 @@ export default function SendMessagePage() {
                 </button>
                 <div className="text-sm text-white mt-4">Terms · Privacy</div>
             </div>
-        </div>
+        </div >
 
     );
 }
