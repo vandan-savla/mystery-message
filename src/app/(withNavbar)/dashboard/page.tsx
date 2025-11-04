@@ -67,13 +67,13 @@ export default function DashboardPage() {
         <div
             className={`relative top-14 flex flex-col items-center p-8 ${dynapuff.className}`}
         >
-            <h1 className="text-4xl md:text-5xl font-extrabold text-var(--color-teal) drop-shadow mb-10 text-center">
+            <h1 className="text-4xl md:text-5xl font-extrabold text-[var(--color-teal)] drop-shadow mb-10 text-center">
                 Your Mystery Messages 💌
             </h1>
 
             {messages.length === 0 ? (
-                <div className="flex flex-col items-center justify-center text-center bg-white/80 p-8 rounded-2xl shadow-lg border border-var(--color-teal)/30 backdrop-blur-sm max-w-md">
-                    <MessageCircle className="h-10 w-10 text-var(--color-teal) mb-3" />
+                <div className="flex flex-col items-center justify-center text-center bg-white/80 p-8 rounded-2xl shadow-lg border border-[var(--color-teal)]/30 backdrop-blur-sm max-w-md">
+                    <MessageCircle className="h-10 w-10 text-[var(--color-teal)] mb-3" />
                     <p className="text-xl font-semibold text-gray-700 mb-1">
                         No messages yet!
                     </p>
@@ -143,7 +143,7 @@ export default function DashboardPage() {
                             transition={{ duration: 0.3, type: "spring" }}
                             className="fixed z-45 inset-0 flex items-center justify-center p-4"
                         >
-                            <div className="relative bg-white rounded-3xl shadow-2xl border border-var(--color-teal)/30 max-w-lg w-full p-8 ">
+                            <div className="relative bg-white rounded-3xl shadow-2xl border border-[var(--color-teal)]/30 max-w-lg w-full p-8 ">
                                 <button
                                     onClick={() => setSelectedMessage(null)}
                                     className="absolute top-4 right-4 text-gray-500 hover:text-gray-800 transition-colors"
