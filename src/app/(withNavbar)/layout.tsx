@@ -5,7 +5,7 @@ export default function WithNavbarLayout({ children }: { children: React.ReactNo
     return (
         <>
             <Navbar />
-            <main className="min-h-screen bg-linear-to-br from-[var(--color-green)] via-[var(--color-yellow)] to-[var(--color-pink)] ">{children}</main>
+            <main className="min-h-screen bg-linear-to-br from-var(--color-green) via-var(--color-yellow) to-var(--color-pink) ">{children}</main>
         </>
     )
 }

@@ -6,9 +6,8 @@ import * as z from "zod"
 import { useState } from "react"
 import { toast } from "sonner"
 import { useRouter } from "next/navigation"
-import axios, { AxiosError } from "axios"
 import Link from "next/link"
-import { Loader2, Pointer } from "lucide-react"
+import { Loader2 } from "lucide-react"
 import { signInSchema } from "@/schemas/signInSchema"
 import { ApiResponse } from "@/types/apiResponse"
 import {
@@ -24,6 +23,7 @@ import { Button } from "@/components/ui/button"
 
 import { DynaPuff } from "next/font/google"
 import { signIn } from "next-auth/react"
+import { AxiosError } from "axios"
 
 const dynapuff = DynaPuff({
     subsets: ["latin"],

@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, use, Usable } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { DynaPuff } from "next/font/google";
-import { Dice3, Lock, Send } from "lucide-react";
+import { Lock, Send } from "lucide-react";
 import axios, { AxiosError } from "axios";
 import { toast } from "sonner";
 import { useParams } from "next/navigation";
@@ -46,7 +46,7 @@ export default function SendMessagePage() {
     return (
 
         <div
-            className={`min-h-screen flex flex-col justify-between items-center p-6 bg-gradient-to-br to-[var(--color-pink)] via-[var(--color-yellow)] from-[var(--color-green)] ${dynapuff.className}`}
+            className={`min-h-screen flex flex-col justify-between items-center p-6 bg-linear-to-br to-var(--color-pink) via-var(--color-yellow) from-var(--color-green) ${dynapuff.className}`}
         >
             <div className="flex flex-col items-center w-full max-w-md mt-12">
                 {/* Profile bubble */}
@@ -54,9 +54,9 @@ export default function SendMessagePage() {
                     initial={{ opacity: 0, y: 40 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
-                    className="w-full bg-white/95 rounded-[2rem] shadow-xl backdrop-blur-md overflow-hidden border border-white/30"
+                    className="w-full bg-white/95 rounded-4xl shadow-xl backdrop-blur-md overflow-hidden border border-white/30"
                 >
-                    <div className="flex items-center gap-3 px-5 py-4 border-b border-white/50 bg-gradient-to-r from-[var(--color-teal)]/10 to-[var(--color-green)]/10">
+                    <div className="flex items-center gap-3 px-5 py-4 border-b border-white/50 bg-linear-to-r from-var(--color-teal)/10 to-var(--color-green)/10">
                         <div>
                             <h2 className="text-lg font-bold text-gray-800">@{username}</h2>
                             <p className="text-sm text-gray-500">send me anonymous messages!</p>
@@ -82,7 +82,7 @@ export default function SendMessagePage() {
                                         value={message}
                                         onChange={(e) => setMessage(e.target.value)}
                                         placeholder="Type your anonymous message..."
-                                        className="w-full min-h-[140px] rounded-2xl border border-gray-300 bg-white/90 p-4 pr-12 text-gray-800 placeholder-gray-400 text-base focus:outline-none focus:ring-4 focus:ring-[var(--color-teal)]/30 resize-none shadow-sm transition-all"
+                                        className="w-full min-h-[140px] rounded-2xl border border-gray-300 bg-white/90 p-4 pr-12 text-gray-800 placeholder-gray-400 text-base focus:outline-none focus:ring-4 focus:ring-var(--color-teal)/30 resize-none shadow-sm transition-all"
                                         minLength={5}
                                         maxLength={100}
                                         required
@@ -99,7 +99,7 @@ export default function SendMessagePage() {
                                                 toast.error("Failed to get random question");
                                             }
                                         }}
-                                        className="absolute bottom-3 right-3 w-8 h-8 flex items-center justify-center rounded-full border-1 hover:scale-110 transition-all"
+                                        className="absolute bottom-3 right-3 w-8 h-8 flex items-center justify-center rounded-full border hover:scale-110 transition-all"
                                     >
                                         <span className="text-xl">🎲</span>
                                     </button>
@@ -117,7 +117,7 @@ export default function SendMessagePage() {
                                 {/* Submit button */}
                                 <button
                                     type="submit"
-                                    className="mt-5 flex items-center justify-center gap-2 w-full bg-[var(--color-teal)] hover:bg-[var(--color-pink)] text-white font-bold py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 active:scale-95"
+                                    className="mt-5 flex items-center justify-center gap-2 w-full bg-var(--color-teal) hover:bg-var(--color-pink) text-white font-bold py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 active:scale-95"
                                 >
                                     <Send className="w-5 h-5" /> Send Anonymously
                                 </button>
@@ -128,7 +128,7 @@ export default function SendMessagePage() {
                 </motion.div>
 
                 {/* Footer note */}
-                <div className="flex items-center gap-2 text-sm text-[var(--color-black)] mt-6">
+                <div className="flex items-center gap-2 text-sm text-var(--color-black) mt-6">
                     <Lock className="w-4 h-4" />
                     anonymous q&a
                 </div>
@@ -139,7 +139,7 @@ export default function SendMessagePage() {
                 <p className="text-white mb-2">👇 Want to get your own messages?</p>
                 <button
                     onClick={() => (window.location.href = "/")}
-                    className="bg-black text-white font-bold px-8 py-3 rounded-full hover:scale-105 transition-transform hover:bg-[var(--color-pink)]/70 shadow-lg hover:shadow-xl active:scale-95 w-100"
+                    className="bg-black text-white font-bold px-8 py-3 rounded-full hover:scale-105 transition-transform hover:bg-var(--color-pink)/70 shadow-lg hover:shadow-xl active:scale-95 w-100"
                 >
                     Get your own messages!
                 </button>

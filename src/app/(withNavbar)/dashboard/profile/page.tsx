@@ -102,17 +102,17 @@ export default function ProfilePage() {
 
     if (loading) {
         return (
-            <div className="flex min-h-screen items-center justify-center bg-[var(--color-yellow)]">
-                <Loader2 className="animate-spin text-[var(--color-teal)]" size={40} />
+            <div className="flex min-h-screen items-center justify-center bg-var(--color-yellow)">
+                <Loader2 className="animate-spin text-var(--color-teal)" size={40} />
             </div>
         );
     }
 
     return (
         <div
-            className={`relative top-14 flex flex-col items-center justify-center p-6 bg-gradient-to-br from-[var(--color-green)] via-[var(--color-yellow)] to-[var(--color-pink)] ${dynapuff.className}`}
+            className={`relative top-14 flex flex-col items-center justify-center p-6 bg-linear-to-br from-[var(--color-green) via-var(--color-yellow) to-var(--color-pink) ${dynapuff.className}`}
         >
-            <div className="w-full max-w-md bg-white/90 rounded-2xl shadow-xl p-8 text-center border border-[var(--color-teal)]/30 backdrop-blur-sm">
+            <div className="w-full max-w-md bg-white/90 rounded-2xl shadow-xl p-8 text-center border border-var(--color-teal)/30 backdrop-blur-sm">
                 <h2 className="text-3xl font-bold text-[var(--color-teal)]">
                     Profile
                 </h2>
