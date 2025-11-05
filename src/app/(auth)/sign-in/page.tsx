@@ -56,6 +56,7 @@ export default function SignInPage() {
                 toast.error(response.error)
             } else {
                 await getSession() // ensures cookie is synced
+                router.refresh()
                 router.push("/dashboard")
             }
         } catch (error) {
