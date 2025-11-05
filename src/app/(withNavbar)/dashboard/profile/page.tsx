@@ -213,8 +213,7 @@ export default function ProfilePage() {
                         className="group cursor-pointer flex items-center justify-between gap-3 px-4 py-3 bg-gradient-to-r from-[var(--color-green)]/20 via-[var(--color-yellow)]/20 to-[var(--color-pink)]/20 rounded-full w-full hover:shadow-md hover:scale-[1.01] transition-all duration-300"
                     >
                         <span className="font-medium text-gray-800 text-sm wrap select-all">
-                            {`https://mysterymessages.vercel.app/${username}`}
-
+                            {profileLink}
                         </span>
                         <div className="flex items-center gap-2">
                             <span className="text-md text-gray-500 group-hover:text-gray-700">
