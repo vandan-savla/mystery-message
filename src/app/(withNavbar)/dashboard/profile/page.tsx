@@ -97,7 +97,7 @@ export default function ProfilePage() {
         navigator.clipboard.writeText(profileLink);
         setCopied(true);
         toast.success("Profile link copied!");
-        setTimeout(() => setCopied(false), 1500);
+        setTimeout(() => setCopied(false), 1000);
     };
 
     if (loading) {
@@ -112,7 +112,7 @@ export default function ProfilePage() {
         <div
             className={`relative top-14 flex flex-col items-center justify-center p-6 bg-linear-to-br from-[var(--color-green)] via-[var(--color-yellow)] to-[var(--color-pink)] ${dynapuff.className}`}
         >
-            <div className="w-full max-w-md bg-white/90 rounded-2xl shadow-xl p-8 text-center border border-[var(--color-teal)]/30 backdrop-blur-sm">
+            <div className="w-full max-w-lg bg-white/90 rounded-2xl shadow-xl p-8 text-center border border-[var(--color-teal)]/30 backdrop-blur-sm">
                 <h2 className="text-3xl font-bold text-[var(--color-teal)]">
                     Profile
                 </h2>
@@ -179,7 +179,7 @@ export default function ProfilePage() {
                 </div>
 
                 {/* Shareable Link */}
-                <div className="p-4 bg-[var(--color-green)]/20 rounded-xl flex flex-col items-center">
+                {/* <div className="p-4 bg-[var(--color-green)]/20 rounded-xl flex flex-col items-center">
                     <p className="font-semibold text-gray-700 mb-2">
                         Your Sharable Link:
                     </p>
@@ -202,7 +202,49 @@ export default function ProfilePage() {
                             </Button>
                         </div>
                     </div>
+                </div> */}
+                {/* Shareable Link */}
+                {/* Shareable Link */}
+                <div className="p-5 bg-white/80 rounded-2xl border border-[var(--color-teal)]/30 shadow-sm w-full flex flex-col items-center">
+                    <p className="font-semibold text-gray-700 mb-2">Your Sharable Link</p>
+
+                    <div
+                        onClick={handleCopy}
+                        className="group cursor-pointer flex items-center justify-between gap-3 px-4 py-3 bg-gradient-to-r from-[var(--color-green)]/20 via-[var(--color-yellow)]/20 to-[var(--color-pink)]/20 rounded-full w-full hover:shadow-md hover:scale-[1.01] transition-all duration-300"
+                    >
+                        <span className="font-medium text-gray-800 text-sm wrap select-all">
+                            {`https://mysterymessages.vercel.app/${username}`}
+
+                        </span>
+                        <div className="flex items-center gap-2">
+                            <span className="text-md text-gray-500 group-hover:text-gray-700">
+                                {copied ? "✅" : <Copy className="h-4 w-4 text-[var(--color-teal)] group-hover:text-[var(--color-pink)] transition-all" />}
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div className="flex gap-3 mt-3">
+
+                        <Button
+                            size="sm"
+                            className="rounded-full bg-[var(--color-yellow)] text-gray-700 hover:bg-[var(--color-pink)]/70 transition-all"
+                            onClick={() =>
+                                navigator.share
+                                    ? navigator.share({
+                                        title: "Mystery Message",
+                                        text: "Send me an anonymous message 👀",
+                                        url: profileLink,
+                                    })
+                                    : toast.info("Share not supported on this device")
+                            }
+                        >
+                            Share
+                        </Button>
+                    </div>
                 </div>
+
+
             </div>
         </div>
 
