@@ -1,4 +1,3 @@
-import { resend } from '@/lib/nodemailer';
 import VerificationEmail from '@/components/EmailTemplate';
 import { ApiResponse } from '@/types/apiResponse';
 import * as React from "react";
