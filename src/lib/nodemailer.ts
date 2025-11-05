@@ -1,4 +1,3 @@
-import { Resend } from 'resend';
 import nodemailer from 'nodemailer';
 
 export const transporter = nodemailer.createTransport({
@@ -10,7 +9,4 @@ export const transporter = nodemailer.createTransport({
         pass: process.env.EMAIL_PASS,
     },
 });
-
-export const resend = new Resend(process.env.RESEND_API_KEY);
-
 
