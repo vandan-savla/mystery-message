@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form"
 import * as z from "zod"
 import { useState } from "react"
 import { toast } from "sonner"
-import { useRouter } from "next/navigation"
+import { redirect, useRouter } from "next/navigation"
 import Link from "next/link"
 import { Loader2 } from "lucide-react"
 import { signInSchema } from "@/schemas/signInSchema"
@@ -22,7 +22,7 @@ import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 
 import { DynaPuff } from "next/font/google"
-import { signIn } from "next-auth/react"
+import { getSession, signIn } from "next-auth/react"
 import { AxiosError } from "axios"
 
 const dynapuff = DynaPuff({
@@ -55,6 +55,7 @@ export default function SignInPage() {
             if (response?.error) {
                 toast.error(response.error)
             } else {
+                await getSession() // ensures cookie is synced
                 router.push("/dashboard")
             }
         } catch (error) {
