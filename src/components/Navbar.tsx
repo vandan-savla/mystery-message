@@ -3,10 +3,10 @@
 import { usePathname, useRouter } from "next/navigation"
 import { DynaPuff } from "next/font/google"
 import { motion } from "framer-motion"
-import { signOut } from "next-auth/react"
+import { getSession, signOut } from "next-auth/react"
 import { MessageCircle, Home, LogOut, User } from "lucide-react"
 import { JSX, useEffect, useState } from "react"
-import axios from "axios"
+import Link from "next/link"
 
 const dynapuff = DynaPuff({
     subsets: ["latin"],
@@ -22,7 +22,8 @@ export default function Navbar() {
     useEffect(() => {
         const fetchSession = async () => {
             try {
-                const { data: session } = await axios.get("/api/auth/session")
+                const session = await getSession();
+
                 if (session?.user?.username) setUsername(session.user.username)
             } catch (err) {
                 console.error("Failed to load session username:", err)
@@ -34,9 +35,6 @@ export default function Navbar() {
     const links = [
         { href: "/dashboard", label: "Dashboard", icon: <Home className="w-5 h-5" /> },
         { href: "/dashboard/profile", label: "Profile", icon: <User className="w-5 h-5" /> },
-        // username
-        //     ? { href: `/username/${username}`, label: "Share Link", icon: <MessageCircle className="w-5 h-5" /> }
-        //     : null,
     ].filter(Boolean) as { href: string; label: string; icon: JSX.Element }[]
 
     const handleNavigate = (href: string) => {
@@ -44,8 +42,15 @@ export default function Navbar() {
     }
 
     const handleLogout = async () => {
-        await signOut({ redirect: false })
-        router.push("/")
+
+
+        const response = await signOut({ redirect: false, callbackUrl: process.env.NEXTAUTH_URL })
+
+        console.log(response);
+
+        if (response) {
+            return router.push(response.url);
+        }
     }
 
     return (
@@ -68,18 +73,17 @@ export default function Navbar() {
             {/* === Center Links === */}
             <div className="flex items-center gap-6">
                 {links.map((link) => (
-                    <button
+
+                    <Link
                         key={link.href}
-                        onClick={() => handleNavigate(link.href)}
-                        className={`flex items-center gap-2 px-3 py-2 rounded-xl text-slate-800 font-semibold transition-all
-                            ${pathname === link.href
-                                ? "bg-white/30 shadow-md scale-105"
-                                : "hover:bg-white/20 hover:scale-105"
-                            }`}
+                        href={link.href}
+                        className={`flex items-center gap-2 px-3 py-2 rounded-xl font-semibold transition-all ${pathname === link.href
+                            ? "bg-white/30 shadow-md scale-105"
+                            : "hover:bg-white/20 hover:scale-105"} `}
                     >
                         {link.icon}
                         <span>{link.label}</span>
-                    </button>
+                    </Link>
                 ))}
             </div>
 

@@ -37,6 +37,7 @@ export default function DashboardPage() {
     useEffect(() => {
         const fetchMessages = async () => {
             try {
+
                 const res = await axios.get("/api/get-messages")
                 setMessages(res.data.messages)
 

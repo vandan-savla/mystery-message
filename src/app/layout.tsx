@@ -34,14 +34,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <Authprovider>
-        <body
-          className={`${geistSans.variable} ${geistMono.variable} ${dynapuff.variable}antialiased`}
-        >
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} ${dynapuff.variable}antialiased`}
+      >
+        <Authprovider>
           <Toaster closeButton={true} />
           {children}
-        </body>
-      </Authprovider>
+        </Authprovider>
+      </body>
     </html>
   );
 }

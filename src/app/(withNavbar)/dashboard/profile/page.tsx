@@ -8,6 +8,7 @@ import { Loader2, Copy, Share2, MailCheck, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DynaPuff } from "next/font/google";
 import { ApiResponse } from "@/types/apiResponse";
+import { getSession, useSession } from "next-auth/react";
 // import Navbar from "@/components/Navbar";
 
 const dynapuff = DynaPuff({
@@ -16,6 +17,7 @@ const dynapuff = DynaPuff({
 });
 
 export default function ProfilePage() {
+    const { data: session } = useSession();
     const [isAccepting, setIsAccepting] = useState(false);
     const [loading, setLoading] = useState(true);
     const [username, setUsername] = useState("");
@@ -29,16 +31,16 @@ export default function ProfilePage() {
     useEffect(() => {
         const loadFromSession = async () => {
             try {
-                const { data: session } = await axios.get("/api/auth/session");
+                console.log("data ", session?.user, session);
                 const isAcceptingResponse = await axios.get("/api/accept-messages");
-                console.log(isAcceptingResponse.data);
-                console.log(session.user.isAcceptingMessages, session.user.username)
+
+                console.log(session?.user.isAcceptingMessages, session?.user.username)
                 if (session?.user) {
-                    setUsername(session.user.username);
-                    setEmail(session.user.email);
-                    setNewEmail(session.user.email);
-                    setIsVerified(session.user.emailVerified || false);
-                    setIsAccepting(isAcceptingResponse?.data?.isAcceptingMessages || false);
+                    setUsername(session?.user.username as string);
+                    setEmail(session?.user.email as string);
+                    setNewEmail(session?.user.email as string);
+                    setIsVerified(session?.user.isVerified as boolean || false);
+                    setIsAccepting(isAcceptingResponse?.data?.isAcceptingMessages as boolean || false);
                 }
             } catch (err) {
                 console.error("Failed to load session:", err);
