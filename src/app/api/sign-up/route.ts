@@ -1,13 +1,9 @@
 import { UserModel } from "@/model/User";
-import { ApiResponse } from "@/types/apiResponse";
 import dbConnect from "@/lib/dbConnect";
 import { sendVerificationEmail } from "@/helpers/sendVerificationEmail";
 import bcrypt from 'bcryptjs';
-import { Resend } from 'resend';
-import { success } from "zod";
-import { addToBloom, mightExist } from "@/lib/bloomFilter";
+import { addToBloom } from "@/lib/bloomFilter";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function POST(request: Request) {
     try {

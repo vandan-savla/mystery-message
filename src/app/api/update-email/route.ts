@@ -5,8 +5,6 @@ import { NextResponse } from "next/server";
 import { sendVerificationEmail } from "@/helpers/sendVerificationEmail";
 import dbConnect from "@/lib/dbConnect";
 import { UserModel } from "@/model/User";
-import { Resend } from "resend";
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 
 
